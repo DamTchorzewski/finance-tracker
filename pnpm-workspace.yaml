@@ -8,3 +8,7 @@ allowBuilds:
 # closes GHSA-m9gg-hp2v-232j. Remove when firebase depends on it itself.
 overrides:
   "@grpc/grpc-js": ">=1.13.6"
+  # workbox-build (through vite-plugin-pwa) pulls an old glob with a vulnerable cross-spawn and minimatch.
+  # Remove when workbox-build depends on the patched releases itself.
+  "cross-spawn@>=7.0.0 <7.1.0": ^7.1.2
+  "minimatch@>=7.0.0 <11.0.10": ^11.0.12
